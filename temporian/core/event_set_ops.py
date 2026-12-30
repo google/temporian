@@ -4013,6 +4013,80 @@ class EventSetOperations:
             self, window_length=window_length, sampling=sampling
         )
 
+    def exponential_moving_average(
+        self: EventSetOrNode,
+        window_length: Duration,
+        sampling: Optional[EventSetOrNode] = None,
+    ) -> EventSetOrNode:
+        """Computes the exponential moving average of values over an
+        [`EventSet`][temporian.EventSet].
+
+        For each t in sampling, and for each feature independently, returns at
+        time t a weighted average of the feature's values up to t, where the
+        weight of a past value decreases exponentially with the time elapsed
+        since it was observed.
+
+        For events at timestamps `t1` and `t2` (`t2 > t1`), with values `x1` and
+        `x2`, and averages `y1` and `y2`:
+
+        ```
+        y2 = a * x2 + (1 - a) * y1
+        a = 1 - exp(-2 * (t2 - t1) / window_length)
+        ```
+
+        The first event's average is its own value. `window_length`
+        generalizes the `alpha = 2 / (N + 1)` smoothing factor of the classical
+        `N`-period exponential moving average to events that are not evenly
+        spaced, and has the same center of mass as a
+        [`EventSet.simple_moving_average()`][temporian.EventSet.simple_moving_average]
+        window of the same length.
+
+        Values are weighted by their timestamp, so events that are not evenly
+        spaced are averaged correctly. Events sharing a timestamp replace each
+        other in the average.
+
+        Missing values (such as NaNs) are ignored: they do not update the
+        average, and are reported as missing values.
+
+        If `sampling` is specified, the average is computed with the events at
+        or before each timestamp in it, and the output has the sampling of
+        `sampling`, else it has the input's.
+
+        Example:
+            ```python
+            >>> a = tp.event_set(
+            ...     timestamps=[0, 1, 2, 5, 6],
+            ...     features={"value": [1.0, 2.0, 3.0, 4.0, 5.0]},
+            ... )
+
+            >>> b = a.exponential_moving_average(tp.duration.seconds(2))
+            >>> b
+            indexes: ...
+                (5 events):
+                    timestamps: [0. 1. 2. 5. 6.]
+                    'value': [1.     1.6321 2.4968 3.9252 4.6046]
+            ...
+
+            ```
+
+        Args:
+            window_length: Length of the equivalent simple moving average
+                window.
+            sampling: Timestamps to sample the average at. If not provided,
+                timestamps in the input are used.
+
+        Returns:
+            EventSet containing the exponential moving average of each feature
+                in the input.
+        """
+        from temporian.core.operators.window.exponential_moving_average import (
+            exponential_moving_average,
+        )
+
+        return exponential_moving_average(
+            self, window_length=window_length, sampling=sampling
+        )
+
     def since_last(
         self: EventSetOrNode,
         steps: int = 1,

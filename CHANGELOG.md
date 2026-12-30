@@ -4,6 +4,8 @@
 
 ### Features
 
+- Add `EventSet.exponential_moving_average`.
+
 ### Improvements
 
 ### Fixes

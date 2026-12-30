@@ -11,6 +11,7 @@ py_library(
     srcs = ["__init__.py"],
     srcs_version = "PY3",
     deps = [
+        ":exponential_moving_average",
         ":moving_count",
         ":moving_max",
         ":moving_min",
@@ -140,5 +141,24 @@ py_library(
         "//temporian/core/data:dtype",
         "//temporian/core/data:node",
         "//temporian/core/data:schema",
+    ],
+)
+
+py_library(
+    name = "exponential_moving_average",
+    srcs = ["exponential_moving_average.py"],
+    srcs_version = "PY3",
+    deps = [
+        "//temporian/core:compilation",
+        "//temporian/core:operator_lib",
+        "//temporian/core:typing",
+        "//temporian/core/data:duration",
+        "//temporian/core/data:duration_utils",
+        "//temporian/core/data:dtype",
+        "//temporian/core/data:node",
+        "//temporian/core/data:schema",
+        "//temporian/core/operators:base",
+        "//temporian/proto:core_py_proto",
+        "//temporian/utils:typecheck",
     ],
 )

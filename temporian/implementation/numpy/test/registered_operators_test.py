@@ -51,6 +51,7 @@ class RegisteredOperatorsTest(absltest.TestCase):
             "ENUMERATE",
             "EQUAL",
             "EQUAL_SCALAR",
+            "EXPONENTIAL_MOVING_AVERAGE",
             "FFT",
             "FILTER",
             "FILTER_EMPTY_INDEX",
