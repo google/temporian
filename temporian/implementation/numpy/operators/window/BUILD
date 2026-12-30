@@ -111,3 +111,17 @@ py_library(
         "//temporian/implementation/numpy_cc/operators:operators_cc",
     ],
 )
+
+py_library(
+    name = "exponential_moving_average",
+    srcs = ["exponential_moving_average.py"],
+    srcs_version = "PY3",
+    deps = [
+        # already_there/numpy
+        "//temporian/core/operators/window:exponential_moving_average",
+        "//temporian/implementation/numpy:implementation_lib",
+        "//temporian/implementation/numpy/data:dtype_normalization",
+        "//temporian/implementation/numpy/data:event_set",
+        "//temporian/implementation/numpy/operators:base",
+    ],
+)

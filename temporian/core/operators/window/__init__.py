@@ -19,6 +19,7 @@
 # fmt: off
 
 from temporian.core.operators.window.simple_moving_average import simple_moving_average
+from temporian.core.operators.window.exponential_moving_average import exponential_moving_average
 from temporian.core.operators.window.moving_standard_deviation import moving_standard_deviation
 from temporian.core.operators.window.moving_sum import cumsum
 from temporian.core.operators.window.moving_sum import moving_sum
